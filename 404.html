@@ -1,0 +1,9 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lien</title>
+<script>
+/* Outlook transforme parfois « #clé » en « %23clé » dans le lien cliquable : on remet le # et on renvoie vers la bonne page. */
+(function(){
+  var p=location.pathname,m=p.match(/^(.*?\/(?:p3|p5|l3|v3)\/)(?:%23|#)([a-z0-9]{24,})\/?$/i);
+  if(m){location.replace(location.origin+m[1]+'#'+m[2]);return;}
+  document.addEventListener('DOMContentLoaded',function(){document.body.textContent='Page introuvable : ouvrez le lien entier reçu par mail.';});
+})();
+</script></head><body></body></html>
